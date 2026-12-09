@@ -5,7 +5,7 @@
 <% 
   if(session.getAttribute("admin") == null)
   {
-	  response.sendRedirect(request.getContextPath()+"/user/login.jsp");
+	  response.sendRedirect(request.getContextPath()+"/admin-login.jsp");
 	  return;
   }
 

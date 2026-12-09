@@ -2,7 +2,7 @@
 <%@ page import="com.ecommerce.model.User" %>
 <%
     if (session.getAttribute("user") == null) {
-        response.sendRedirect(request.getContextPath() + "/user/login.jsp");
+        response.sendRedirect(request.getContextPath() + "/user/login");
         return;
     }
     

@@ -63,7 +63,7 @@ public class UserDAO
   }
   public boolean checkEmailExists(String email)
   {
-	  String sql="Select count(*) form users where email=?";
+	  String sql="Select count(*) from users where email=?";
 	  try(Connection con=DBConnection.getConnection())
 	  {
 	  PreparedStatement pst=con.prepareStatement(sql);

@@ -3,8 +3,8 @@
 <%@ page import="com.ecommerce.model.Order" %>
 <%@ page import="com.ecommerce.model.OrderItem" %>
 <%
-    if (session.getAttribute("admin") == null ) {
-        response.sendRedirect(request.getContextPath() + "/user/login.jsp");
+    if (session.getAttribute("user") == null ) {
+        response.sendRedirect(request.getContextPath() + "/user/login");
         return;
     }
     

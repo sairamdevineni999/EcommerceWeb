@@ -63,6 +63,8 @@ EcommerceWeb/
 │       ├── admin/         # dashboard, addProduct, edit_product, ManageProducts, addCategory, viewOrders, order_details
 │       ├── user/          # home, login, register, profile, edit_profile, cart, orders, order_details
 │       └── shared/        # navbar
+├── schema.sql         # Database tables + sample data
+├── pom.xml            # Maven build (creates EcommerceWeb.war)
 ├── .classpath / .project / .settings/   # Eclipse project files
 └── README.md
 ```
@@ -73,41 +75,47 @@ EcommerceWeb/
 - **JDK 21**
 - **Apache Tomcat 10.1**
 - **MySQL 8+**
-- **MySQL Connector/J** jar, placed in `src/main/webapp/WEB-INF/lib/` (or in Tomcat's `lib/` folder)
-- Eclipse IDE for Enterprise Java (recommended)
+- **Maven** (or Eclipse IDE for Enterprise Java)
 
 ---
 
 ## 🗄 Database Setup
 
-1. Create the database:
-   ```sql
-   CREATE DATABASE ecommerce_db;
-   USE ecommerce_db;
+1. Create all tables plus sample data (admin login `admin` / `admin123`):
+   ```bash
+   mysql -u root -p < schema.sql
    ```
-2. Create the tables the DAOs use: `users`, `shop_owner`, `categories`, `products`, `cart`, `orders`, `order_items`. The exact columns are in the SQL queries inside `src/main/java/com/ecommerce/dao/`.
-3. Add an admin account:
-   ```sql
-   INSERT INTO shop_owner (username, password) VALUES ('admin', 'admin123');
-   ```
-4. Update your MySQL login in `src/main/java/com/ecommerce/dao/DBConnection.java`:
+2. Make sure your MySQL login matches `src/main/java/com/ecommerce/dao/DBConnection.java` (default `root` / `root`):
    ```java
-   URL      = "jdbc:mysql://localhost:3306/ecommerce_db?useSSL=false&serverTimezone=UTC";
+   URL      = "jdbc:mysql://localhost:3306/ecommerce_db";
    USERNAME = "root";
-   PASSWORD = "your_mysql_password";
+   PASSWORD = "root";
    ```
 
 ---
 
 ## 🚀 Run the Project
 
-**Eclipse**
-1. `File → Import → Git → Projects from Git` (or `Existing Projects into Workspace`) and select this folder.
-2. Add Tomcat 10.1 under `Window → Preferences → Server → Runtime Environments`.
-3. Right-click the project → `Run As → Run on Server`.
-4. Open **http://localhost:8080/EcommerceWeb/**
+**Option A: Maven + Tomcat (command line, e.g. macOS)**
+```bash
+brew install mysql maven tomcat@10        # one time
+brew services start mysql
+mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';"   # one time
+mysql -u root -proot < schema.sql                                          # one time
 
-**Admin panel:** http://localhost:8080/EcommerceWeb/admin-login.jsp
+mvn package
+cp target/EcommerceWeb.war "$(brew --prefix tomcat@10)/libexec/webapps/"
+"$(brew --prefix tomcat@10)/bin/catalina" run
+```
+Then open **http://localhost:8080/EcommerceWeb/**. Stop the server with `Ctrl+C`.
+
+**Option B: Eclipse**
+1. `File → Import → Existing Projects into Workspace` and select this folder.
+2. Add Tomcat 10.1 under `Window → Preferences → Server → Runtime Environments`.
+3. Put the MySQL Connector/J jar in `src/main/webapp/WEB-INF/lib/`.
+4. Right-click the project → `Run As → Run on Server`.
+
+**Admin panel:** http://localhost:8080/EcommerceWeb/admin-login.jsp (`admin` / `admin123`)
 
 ---
 

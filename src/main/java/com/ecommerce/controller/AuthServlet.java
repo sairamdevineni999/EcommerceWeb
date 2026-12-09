@@ -76,7 +76,7 @@ public class AuthServlet extends HttpServlet {
 	        response.sendRedirect(request.getContextPath() + "/user/home");
 	    } else {
 	        request.setAttribute("error", "Invalid email or Password");
-	        request.getRequestDispatcher("/user/login.jsp").forward(request, response);
+	        request.getRequestDispatcher("/WEB-INF/user/login.jsp").forward(request, response);
 	    }
 	}
 

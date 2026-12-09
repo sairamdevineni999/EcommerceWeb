@@ -4,7 +4,7 @@
 <%@ page import="java.util.List" %>
 <%
     if (session.getAttribute("user") == null) {
-        response.sendRedirect(request.getContextPath() + "/user/login.jsp");
+        response.sendRedirect(request.getContextPath() + "/user/login");
         return;
     }
     
