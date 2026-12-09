@@ -12,7 +12,7 @@ A Java web e-commerce store built with **Servlets, JSP and MySQL** (MVC pattern)
 - [Database Setup](#-database-setup)
 - [Run the Project](#-run-the-project)
 - [URL Routes](#-url-routes)
-- [Credits](#-credits)
+- [Authors](#-authors)
 
 ---
 
@@ -132,5 +132,6 @@ EcommerceWeb/
 
 ---
 
-## 🙏 Credits
-Originally created by [HemanthReddy901](https://github.com/HemanthReddy901/EcommerceWeb).
+## 👥 Authors
+- **Sai Ram Venkat Devineni** ([@sairamdevineni999](https://github.com/sairamdevineni999))
+- **Hemanth Reddy** ([@HemanthReddy901](https://github.com/HemanthReddy901))
