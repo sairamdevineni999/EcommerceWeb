@@ -12,7 +12,6 @@ A Java web e-commerce store built with **Servlets, JSP and MySQL** (MVC pattern)
 - [Database Setup](#-database-setup)
 - [Run the Project](#-run-the-project)
 - [URL Routes](#-url-routes)
-- [Authors](#-authors)
 
 ---
 
@@ -129,9 +128,3 @@ EcommerceWeb/
 ## ⚠️ Notes
 - Passwords are stored in plain text. Hash them (for example with BCrypt) before using this anywhere real.
 - Don't commit your real database password.
-
----
-
-## 👥 Authors
-- **Sai Ram Venkat Devineni** ([@sairamdevineni999](https://github.com/sairamdevineni999))
-- **Hemanth Reddy** ([@HemanthReddy901](https://github.com/HemanthReddy901))
